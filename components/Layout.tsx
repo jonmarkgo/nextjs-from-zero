@@ -10,9 +10,13 @@ interface LayoutProps {
   children: ReactNode;
   // WHY: Allow each page to set its own <title> while keeping the site suffix consistent
   title?: string;
+  // WHY: Pages that mirror DEV.to content point search engines back to the original
+  //      and stay out of the index, so the copy never outranks the author's post.
+  canonical?: string;
+  noindex?: boolean;
 }
 
-export default function Layout({ children, title }: LayoutProps) {
+export default function Layout({ children, title, canonical, noindex }: LayoutProps) {
   const pageTitle = title ? `${title} | DEV.to Reader` : "DEV.to Reader";
 
   return (
@@ -21,6 +25,8 @@ export default function Layout({ children, title }: LayoutProps) {
         <title>{pageTitle}</title>
         <meta name="description" content="Browse DEV.to articles — built with Next.js + Tailwind v4" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
+        {canonical && <link rel="canonical" href={canonical} />}
+        {noindex && <meta name="robots" content="noindex" />}
       </Head>
 
       {/* WHY: min-h-screen + flex column pushes footer to bottom on short pages */}

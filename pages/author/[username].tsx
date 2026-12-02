@@ -21,7 +21,7 @@ const AuthorPage: NextPage<AuthorPageProps> = ({ username, articles }) => {
   const author = articles[0]?.user ?? null;
 
   return (
-    <Layout title={author ? author.name : `@${username}`}>
+    <Layout title={author ? author.name : `@${username}`} noindex>
       <Link
         href="/"
         className="mb-6 inline-flex items-center gap-1 text-sm text-gray-400 hover:text-emerald-400 transition-colors"

@@ -19,7 +19,7 @@ interface ArticlePageProps {
 
 const ArticlePage: NextPage<ArticlePageProps> = ({ article }) => {
   return (
-    <Layout title={article.title}>
+    <Layout title={article.title} canonical={article.canonical_url} noindex>
       {/* Back navigation */}
       <Link
         href="/"

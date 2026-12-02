@@ -19,7 +19,7 @@ interface TagPageProps {
 
 const TagPage: NextPage<TagPageProps> = ({ tag, articles }) => {
   return (
-    <Layout title={`#${tag}`}>
+    <Layout title={`#${tag}`} noindex>
       <Link
         href="/"
         className="mb-6 inline-flex items-center gap-1 text-sm text-gray-400 hover:text-emerald-400 transition-colors"

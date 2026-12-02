@@ -1,9 +1,7 @@
 # dev48v nextjs-from-zero — demo app, not for SEO.
-# Block crawlers from fuzzing the unbounded dynamic routes (thousands of distinct
-# article/tag/author URLs) — those drive ISR writes / SSR invocations / edge requests
-# on Vercel's free tier for zero benefit. Home stays crawlable.
+# Article, tag and author pages send <meta name="robots" content="noindex"> (and
+# articles a canonical back to the original post), so they are left crawlable:
+# a Disallow here would stop Google from ever seeing the noindex and dropping them.
 User-agent: *
-Disallow: /articles/
-Disallow: /tag/
-Disallow: /author/
+Allow: /
 Crawl-delay: 10
